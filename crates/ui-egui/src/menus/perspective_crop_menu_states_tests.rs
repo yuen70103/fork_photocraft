@@ -39,6 +39,7 @@ fn pointer(app: &mut PhotocraftApp, event: ToolEvent) {
 
 #[test]
 fn a_complete_quad_gates_file_and_window_actions_until_cleared() {
+    let _plugin_registry = super::plugin_ui::registry_guard();
     let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
     for name in ["First", "Second"] {
         app.run("file.new", json!({"name": name, "width": 200, "height": 150})).unwrap();
